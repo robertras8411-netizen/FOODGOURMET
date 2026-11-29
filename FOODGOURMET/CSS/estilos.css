@@ -1,0 +1,1048 @@
+/* =========================================
+1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --color-fondo: #11110f;
+    --color-fondo-secundario: #191916;
+
+    --color-dorado: #c6a66b;
+    --color-dorado-claro: #e2c995;
+
+    --color-crema: #f3eee4;
+    --color-gris: #a6a39b;
+
+    --fuente-titulo: "Playfair Display", serif;
+    --fuente-texto: "DM Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-fondo);
+    color: var(--color-crema);
+    font-family: var(--fuente-texto);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================================
+2. ELEMENTOS GENERALES
+========================================= */
+
+.section-label {
+    display: block;
+    color: var(--color-dorado);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+}
+
+h2 em,
+h3 em {
+    color: var(--color-dorado);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* =========================================
+3. HEADER
+========================================= */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    font-family: var(--fuente-titulo);
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--color-crema);
+}
+
+.logo span {
+    display: block;
+    color: var(--color-dorado);
+    font-family: var(--fuente-texto);
+    font-size: 8px;
+    letter-spacing: 6px;
+    margin-top: 5px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.navigation a {
+    color: var(--color-crema);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: var(--color-dorado);
+}
+
+.nav-reserve {
+    padding: 8px 14px;
+    border: 1px solid rgba(198, 166, 107, 0.55);
+    color: var(--color-dorado) !important;
+}
+
+.nav-reserve:hover {
+    background: var(--color-dorado);
+    color: var(--color-fondo) !important;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* =========================================
+4. HERO
+========================================= */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 12% 100px;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85");
+    background-position: center;
+    background-size: cover;
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 12, 10, 0.96) 0%,
+            rgba(12, 12, 10, 0.78) 45%,
+            rgba(12, 12, 10, 0.25) 100%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero-label {
+    color: var(--color-dorado);
+    font-size: 10px;
+    letter-spacing: 5px;
+    display: block;
+    margin-bottom: 35px;
+}
+
+.hero-title {
+    font-size: clamp(55px, 7vw, 100px);
+    line-height: 1.08;
+    margin-bottom: 30px;
+}
+
+.hero-title em {
+    color: var(--color-dorado);
+    font-weight: 400;
+}
+
+.hero-description {
+    color: var(--color-gris);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 470px;
+    margin-bottom: 40px;
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-dorado);
+    color: var(--color-crema);
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.hero-link:hover {
+    color: var(--color-dorado);
+}
+
+.hero-link span {
+    color: var(--color-dorado);
+    font-size: 18px;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 12%;
+    right: 12%;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-gris);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+5. INTRODUCCIÓN
+========================================= */
+
+.introduction {
+    background: var(--color-fondo-secundario);
+    padding: 150px 20px;
+    text-align: center;
+}
+
+.introduction-inner {
+    max-width: 780px;
+    margin: auto;
+}
+
+.introduction h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+.introduction p {
+    max-width: 660px;
+    margin: 0 auto 18px;
+    color: var(--color-gris);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =========================================
+6. EXPERIENCIA GASTRONÓMICA
+========================================= */
+
+.experience {
+    position: relative;
+    height: 400vh;
+    background: var(--color-fondo);
+}
+
+.experience-stage {
+    position: relative;
+    height: 100vh;
+    min-height: 650px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.experience-heading {
+    position: absolute;
+    top: 13%;
+    left: 9%;
+    z-index: 5;
+}
+
+.experience-heading h2 {
+    font-size: 39px;
+    line-height: 1.2;
+}
+
+/* =========================================
+7. PLATILLO PRINCIPAL + EFECTOS TÉRMICOS
+========================================= */
+
+.dish-visual {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+    width: 43%;
+    transform: translateY(-42%);
+    z-index: 2;
+    text-align: center;
+}
+
+.dish-image-wrapper {
+    position: relative;
+    width: min(100%, 550px);
+    aspect-ratio: 1 / 1;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 55px rgba(198, 166, 107, 0.14),
+        0 0 120px rgba(198, 166, 107, 0.06),
+        inset 0 -24px 40px rgba(12, 10, 8, 0.45);
+    will-change: transform;
+    transform-style: preserve-3d;
+    transition: box-shadow 0.45s ease;
+}
+
+.dish-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: contrast(1.04) saturate(1.09) brightness(0.99);
+    will-change: transform, filter;
+}
+
+/* =========================================
+8. VAPOR REALISTA DEL PLATILLO
+========================================= */
+
+.dish-steam {
+    position: absolute;
+    inset: -6% 6% 10%;
+    z-index: 4;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(circle at 50% 60%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 84%);
+    mask-image: radial-gradient(circle at 50% 60%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 84%);
+}
+
+.dish-steam span {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    width: 92px;
+    height: 185px;
+    border-radius: 45% 55% 48% 52%;
+    background:
+        radial-gradient(
+            ellipse at 50% 72%,
+            rgba(250, 246, 238, 0.28) 0%,
+            rgba(243, 238, 228, 0.12) 45%,
+            rgba(243, 238, 228, 0) 76%
+        );
+    filter: blur(13px);
+    opacity: 0;
+    transform: translate3d(-50%, 25px, 0) scale(0.75);
+    will-change: transform, opacity;
+}
+
+.dish-steam span:nth-child(1) {
+    margin-left: -70px;
+    width: 84px;
+    height: 170px;
+}
+
+.dish-steam span:nth-child(2) {
+    margin-left: -16px;
+    width: 112px;
+    height: 215px;
+}
+
+.dish-steam span:nth-child(3) {
+    margin-left: 36px;
+    width: 90px;
+    height: 180px;
+}
+
+.dish-steam span:nth-child(4) {
+    margin-left: 76px;
+    width: 74px;
+    height: 155px;
+}
+
+/* =========================================
+9. REFLEJO LUMINOSO Y CALOR
+========================================= */
+
+.dish-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 55% 62%,
+            rgba(226, 201, 149, 0.22),
+            rgba(198, 166, 107, 0.06) 46%,
+            transparent 74%
+        ),
+        linear-gradient(
+            125deg,
+            transparent 35%,
+            rgba(255, 250, 240, 0.18) 48%,
+            transparent 62%
+        );
+    background-size: 230% 230%;
+    background-position: 15% 85%;
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    will-change: transform, opacity, background-position;
+}
+
+.dish-image-wrapper:hover {
+    box-shadow:
+        0 30px 78px rgba(0, 0, 0, 0.78),
+        0 0 75px rgba(198, 166, 107, 0.24),
+        0 0 140px rgba(198, 166, 107, 0.10),
+        inset 0 -20px 36px rgba(12, 10, 8, 0.42);
+}
+
+.dish-image-caption {
+    display: block;
+    margin-top: 25px;
+    color: var(--color-dorado);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+10. INGREDIENTES
+========================================= */
+
+.ingredients {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.ingredient {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(25, 25, 22, 0.88);
+    border: 1px solid rgba(198, 166, 107, 0.3);
+    color: var(--color-crema);
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: 0;
+    backdrop-filter: blur(10px);
+}
+
+.ingredient-number {
+    color: var(--color-dorado);
+    font-size: 10px;
+}
+
+.ingredient-one {
+    top: 32%;
+    right: 38%;
+}
+
+.ingredient-two {
+    top: 57%;
+    right: 5%;
+}
+
+.ingredient-three {
+    bottom: 20%;
+    right: 34%;
+}
+
+.ingredient-four {
+    top: 65%;
+    left: 8%;
+}
+
+/* =========================================
+11. HISTORIA / TARJETAS
+========================================= */
+
+.story-content {
+    position: absolute;
+    left: 9%;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 40%;
+    height: 360px;
+    z-index: 6;
+}
+
+.story-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.story-number {
+    display: block;
+    color: var(--color-dorado);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.story-card h3 {
+    font-size: clamp(35px, 4vw, 57px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.story-card p {
+    max-width: 420px;
+    color: var(--color-gris);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* =========================================
+12. PROGRESO
+========================================= */
+
+.story-progress {
+    position: absolute;
+    left: 9%;
+    bottom: 8%;
+    width: 40%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 8;
+}
+
+.progress-label,
+.progress-total {
+    color: var(--color-gris);
+    font-size: 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.progress-track {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.progress-line {
+    width: 100%;
+    height: 100%;
+    background: var(--color-dorado);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* =========================================
+13. INDICADOR DE SCROLL
+========================================= */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 7%;
+    right: 9%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 8;
+}
+
+.scroll-indicator span {
+    display: block;
+    width: 1px;
+    height: 35px;
+    background: var(--color-dorado);
+}
+
+.scroll-indicator p {
+    color: var(--color-gris);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+14. PRESENTACIÓN FINAL
+========================================= */
+
+.final-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8%;
+    padding: 150px 10%;
+    background: var(--color-fondo-secundario);
+}
+
+.final-image {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.final-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.final-image:hover img {
+    transform: scale(1.05);
+}
+
+.final-content h2 {
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.final-description {
+    color: var(--color-gris);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 40px;
+    max-width: 480px;
+}
+
+.dish-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.dish-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-label {
+    color: var(--color-dorado);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.dish-details strong {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-crema);
+}
+
+.reserve-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 24px;
+    border: 1px solid var(--color-dorado);
+    color: var(--color-crema);
+    font-size: 9px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.reserve-button:hover {
+    background: var(--color-dorado);
+    color: var(--color-fondo);
+}
+
+.reserve-button span {
+    font-size: 17px;
+}
+
+/* =========================================
+15. RESERVAS
+========================================= */
+
+.reservation {
+    padding: 140px 20px;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(17, 17, 15, 0.92),
+            rgba(17, 17, 15, 0.95)
+        ),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.reservation h2 {
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.reservation p {
+    color: var(--color-gris);
+    max-width: 550px;
+    margin: 0 auto 35px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.reservation-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 25px;
+    background: var(--color-dorado);
+    color: var(--color-fondo);
+    font-size: 9px;
+    letter-spacing: 2px;
+    transition: background 0.3s ease;
+}
+
+.reservation-button:hover {
+    background: var(--color-dorado-claro);
+}
+
+.reservation-button span {
+    font-size: 17px;
+}
+
+/* =========================================
+16. FOOTER
+========================================= */
+
+.footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: #0c0c0b;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.footer p {
+    color: var(--color-gris);
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.copyright {
+    color: #77746d;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+17. TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .experience-heading {
+        top: 10%;
+        left: 6%;
+    }
+
+    .experience-heading h2 {
+        font-size: 32px;
+    }
+
+    .dish-visual {
+        right: 4%;
+        width: 45%;
+    }
+
+    .story-content {
+        left: 6%;
+        width: 42%;
+    }
+
+    .story-card h3 {
+        font-size: 38px;
+    }
+
+    .story-card p {
+        font-size: 12px;
+    }
+
+    .final-section {
+        padding: 100px 6%;
+        gap: 5%;
+    }
+}
+
+/* =========================================
+18. MÓVILES
+========================================= */
+
+@media (max-width: 700px) {
+    .header {
+        height: 80px;
+        padding: 0 6%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        z-index: 102;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 1px;
+        background: var(--color-crema);
+    }
+
+    .navigation {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 30px 6%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        background: #11110f;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .navigation.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .hero {
+        min-height: 750px;
+        padding: 120px 7% 100px;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(12, 12, 10, 0.94),
+                rgba(12, 12, 10, 0.65)
+            );
+    }
+
+    .hero-title {
+        font-size: 55px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-footer {
+        left: 7%;
+        right: 7%;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .introduction {
+        padding: 100px 7%;
+    }
+
+    .introduction h2 {
+        font-size: 39px;
+    }
+
+    .experience {
+        height: auto;
+    }
+
+    .experience-stage {
+        height: auto;
+        min-height: 0;
+        padding: 80px 7%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+    }
+
+    .experience-heading {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 45px;
+    }
+
+    .experience-heading h2 {
+        font-size: 38px;
+    }
+
+    .dish-visual {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        transform: none;
+        margin: 0 auto 45px;
+    }
+
+    .dish-image-wrapper {
+        width: min(100%, 420px);
+    }
+
+    .dish-image-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .ingredients {
+        position: relative;
+        inset: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 50px;
+    }
+
+    .ingredient {
+        position: relative;
+        inset: auto;
+        justify-content: center;
+        padding: 12px 8px;
+        font-size: 9px;
+        text-align: center;
+        opacity: 1;
+    }
+
+    .story-content {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+    }
+
+    .story-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin-bottom: 55px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .story-card h3 {
+        font-size: 38px;
+    }
+
+    .story-card p {
+        font-size: 13px;
+    }
+
+    .story-progress,
+    .scroll-indicator {
+        display: none;
+    }
+
+    .final-section {
+        grid-template-columns: 1fr;
+        padding: 90px 7%;
+        gap: 50px;
+    }
+
+    .final-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .final-content h2 {
+        font-size: 42px;
+    }
+
+    .dish-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation {
+        padding: 100px 7%;
+    }
+}
+
+/* =========================================
+19. MOVIMIENTO REDUCIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .dish-steam {
+        display: none;
+    }
+}
